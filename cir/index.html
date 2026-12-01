@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Complete Invoice Review | Graceful Solutions</title>
+<meta name="description" content="Request a Complete Invoice Review of your dealer invoices, checked against the repairs Deere lists for you in the settlement. Not legal advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://williecade11.github.io/deere-optout/cir/">
+<meta property="og:title" content="Request a Complete Invoice Review">
+<meta property="og:description" content="Your dealer invoices, checked against the repairs Deere lists for you. No charge up front. Not legal advice.">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .steps { margin: 8px 0 0; padding-left: 22px; }
+  .steps li { margin: 4px 0; }
+  form.req { background: var(--tint); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  form.req label { display: block; font-weight: 700; margin: 12px 0 4px; }
+  form.req label:first-child { margin-top: 0; }
+  form.req .hint { display: block; font-weight: 400; font-size: 15px; color: var(--muted); }
+  form.req input[type=text], form.req input[type=email], form.req input[type=tel] {
+    width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--green50); border-radius: 8px; background: #fff;
+  }
+  form.req select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--green50); border-radius: 8px; background: #fff; }
+  .donate { background: var(--yellow); border-radius: 10px; padding: 14px 18px; font-size: 19px; }
+  ul.get { margin: 8px 0 0; padding-left: 22px; } ul.get li { margin: 4px 0; }
+  form.req .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  form.req .check input { width: 22px; height: 22px; margin-top: 3px; flex: 0 0 auto; }
+  button.btn { display: block; width: 100%; min-height: 56px; padding: 14px 18px; border: 0; border-radius: 10px;
+    background: var(--green); color: #fff; font: inherit; font-size: 19px; font-weight: 700; text-align: left; cursor: pointer; }
+  button.btn span { display: block; font-size: 15px; font-weight: 400; color: #E4ECE3; margin-top: 2px; }
+  button.btn:hover, button.btn:focus { background: #14331E; }
+  button.btn.alt { background: #fff; color: var(--green); border: 2px solid var(--green); }
+  button.btn.alt span { color: var(--muted); }
+  .to { font-size: 20px; font-weight: 700; word-break: break-word; }
+  pre.preview { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: 16px; line-height: 1.45;
+    background: #fff; border: 1px solid var(--green50); border-radius: 10px; padding: 14px 16px; margin: 8px 0 0; }
+  .ok { color: var(--green); font-weight: 700; min-height: 1.5em; margin: 6px 0 0; }
+</style>
+<script>
+  // Count this visit. A printed QR code adds ?s=sign so scans are counted apart from other visits.
+  window.goatcounter = { no_onload: true };
+  var SRC = (new URLSearchParams(location.search).get("s") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 20);
+  function counted() {
+    try {
+      window.goatcounter.count({
+        path: SRC ? "/cir/qr-" + SRC : "/cir/",
+        title: SRC ? "QR scan: CIR request (" + SRC + ")" : "CIR request page"
+      });
+    } catch (e) {}
+  }
+  function countEvent(name, title) {
+    try { window.goatcounter.count({ path: name, title: title, event: true }); } catch (e) {}
+  }
+</script>
+<script data-goatcounter="https://deere-optout.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="counted()"></script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="titles">
+      <p class="kicker">Deere Repair Settlement</p>
+      <h1>Request a Complete Invoice Review</h1>
+      <p class="sub">Your dealer invoices, checked against the repairs Deere lists for you.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="deadline">Claim deadline: December 31, 2026</p>
+
+  <h2>What it is</h2>
+  <p>A Complete Invoice Review, or CIR, gathers your dealer invoice history for the settlement class period (January 10, 2018 to May 18, 2026) from your dealer's online customer account, reconciles it, and compares it with the repairs Deere has on record for you. Willie Cade of Graceful Solutions LLC does the work and walks you through what he finds.</p>
+
+  <h2>What you get</h2>
+  <ul class="get">
+    <li>A summary of every invoice: parts, service, and totals by year.</li>
+    <li>A parts detail, including parts you bought again and again.</li>
+    <li>A side-by-side check of Deere's list of your repairs against your own invoices, showing what matches and what is missing.</li>
+    <li>A diagnostic pattern analysis of your service work.</li>
+    <li>A two-page summary in plain language, written for you.</li>
+  </ul>
+
+  <h2>What it costs</h2>
+  <p class="donate"><strong>There is no charge up front.</strong> If you are satisfied with the work done, a $100 donation is requested.</p>
+
+  <h2>What Willie needs from you</h2>
+  <ul class="get">
+    <li>Access to your online account with your Deere dealer. Willie logs in to read and download your invoices. He changes nothing.</li>
+    <li>Your settlement notice from Deere, if you received one.</li>
+    <li>A few facts about your operation.</li>
+  </ul>
+
+  <h2>Send your request</h2>
+  <p>Fill in what you can and tap <strong>Open in my email</strong>. Your own email app opens with a note to Willie, and he will call you to set things up.</p>
+
+  <form class="req" id="req" onsubmit="return false">
+    <label for="name">Your name</label>
+    <input type="text" id="name" autocomplete="name">
+
+    <label for="farm">Farm or business name <span class="hint">As your dealer has it on your account.</span></label>
+    <input type="text" id="farm" autocomplete="organization">
+
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" autocomplete="tel">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="email">
+
+    <label for="town">Town and state</label>
+    <input type="text" id="town" autocomplete="address-level2">
+
+    <label for="dealer">Your Deere dealer <span class="hint">Dealer name and the store you use most.</span></label>
+    <input type="text" id="dealer" autocomplete="off">
+
+    <label for="portal">Do you have an online account with your dealer?</label>
+    <select id="portal"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select>
+
+    <label for="op">Your operation <span class="hint">For example: row crop, 1,100 acres. Or: dairy, 400 cows.</span></label>
+    <input type="text" id="op" autocomplete="off">
+
+    <label for="notice">Did you receive a settlement notice?</label>
+    <select id="notice"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select>
+
+    <label for="nid">Notice ID, if you have it <span class="hint">It begins with DPF.</span></label>
+    <input type="text" id="nid" autocomplete="off" autocapitalize="characters">
+
+    <label for="call">Best time to call you</label>
+    <input type="text" id="call" autocomplete="off">
+  </form>
+
+  <p><strong>Please do not put a password in your email.</strong> Willie will arrange account access with you by phone.</p>
+
+  <div class="buttons">
+    <button class="btn" id="open" type="button">Open in my email<span>Opens your email app with your request ready to send to Willie</span></button>
+    <button class="btn alt" id="copy" type="button">Copy the request<span>If the button above does not open your email, copy and paste it yourself</span></button>
+  </div>
+  <p class="ok" id="ok" role="status" aria-live="polite"></p>
+
+  <h2>Send it to</h2>
+  <p class="to"><a id="tolink" href="mailto:willie@graceful.solutions">willie@graceful.solutions</a></p>
+  <p>Or call or text Willie at <a href="tel:17735623377">773-562-3377</a>.</p>
+
+  <h2>What your email will say</h2>
+  <pre class="preview" id="preview"></pre>
+
+  <h2>Good to know</h2>
+  <p>Your records are kept confidential. A review does not commit you to anything, and what you do about the settlement is your decision.</p>
+  <p>Nothing you type here is saved or sent to this site. It goes only into your own email.</p>
+  <p>Remaining dates: December 4, 2026 to opt out or object. December 31, 2026 to file a claim. Fairness hearing January 19, 2027.</p>
+  <p>Want Deere's detailed record of your repairs too? <a href="../records/">Ask the Settlement Administrator for your repair records</a>.</p>
+
+  <h2>Official information</h2>
+  <p>Settlement website: <a href="https://www.deererepairsettlement.com">DeereRepairSettlement.com</a><br>Settlement Administrator: <a href="tel:18446444294">1-844-644-4294</a></p>
+  <p><a href="../">Opt-out information for farmers</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>This is not legal advice.</strong> General information only. For advice on your situation, talk with a lawyer you choose.</p>
+    <p><strong>Questions?</strong> Willie Cade, Graceful Solutions LLC<br><a href="mailto:willie@graceful.solutions">willie@graceful.solutions</a> | <a href="tel:17735623377">773-562-3377</a></p>
+    <p class="small">This site is not the official settlement website.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TO = "willie@graceful.solutions";
+  var $ = function (id) { return document.getElementById(id); };
+  function val(id) { return $(id).value.trim(); }
+  var ROWS = [["name", "Name"], ["farm", "Farm or business name"], ["phone", "Phone"], ["email", "Email"], ["town", "Town and state"],
+    ["dealer", "Deere dealer and store"], ["portal", "Online account with dealer"], ["op", "Operation"],
+    ["notice", "Received a settlement notice"], ["nid", "Notice ID"], ["call", "Best time to call"]];
+
+  function build() {
+    var who = val("name") || val("farm");
+    var subject = "Complete Invoice Review request" + (who ? ", " + who : "");
+    var lines = ROWS.map(function (r) { return r[1] + ": " + (val(r[0]) || "[ ]"); });
+    var body = [
+      "Willie,",
+      "I would like a Complete Invoice Review of my Deere dealer invoices. I understand there is no charge up front, and that a $100 donation is requested if I am satisfied with the work done.",
+      lines.join("\n"),
+      "Please call me to set up access to my dealer account. I have not put a password in this email.",
+      "Thank you,\n" + (val("name") || "[Your name]")
+    ].join("\n\n");
+    return { subject: subject, body: body };
+  }
+  function link(m) {
+    return "mailto:" + TO + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body.replace(/\n/g, "\r\n"));
+  }
+  function refresh() {
+    var m = build();
+    $("preview").textContent = "To: " + TO + "\nSubject: " + m.subject + "\n\n" + m.body;
+    $("tolink").href = link(m);
+  }
+  $("req").addEventListener("input", refresh);
+  $("req").addEventListener("change", refresh);
+  $("open").addEventListener("click", function () {
+    countEvent("cir-email-opened", "CIR request: Open in my email");
+    window.location.href = link(build());
+  });
+  $("copy").addEventListener("click", function () {
+    var m = build(), text = "Subject: " + m.subject + "\n\n" + m.body;
+    countEvent("cir-request-copied", "CIR request: Copy the request");
+    function done() { $("ok").textContent = "Copied. Paste it into a new email to " + TO + "."; }
+    function manual() { $("ok").textContent = "Press and hold the text below to copy it, then paste it into a new email to " + TO + "."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, manual); } else { manual(); }
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

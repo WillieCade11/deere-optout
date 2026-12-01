@@ -74,6 +74,18 @@ https://williecade11.github.io/deere-optout/records/
 
 To change the wording of the request, edit the lines inside `var body = [` in `records/index.html`. Do not rename or move the `records` folder: the printed sign points to it.
 
+## Complete Invoice Review request page
+
+`cir/` is a page where a grower asks Willie for a Complete Invoice Review (CIR). It writes an email to willie@graceful.solutions with the grower's contact, dealer, and operation details, and states that a $100 donation is requested if he is satisfied with the work:
+https://williecade11.github.io/deere-optout/cir/
+
+| Path | What it is |
+|---|---|
+| `cir/index.html` | The page. Nothing the grower types is saved or sent to this site. |
+| `cir/cir-qr.png` | QR code printed on the convention sign. It opens `.../cir/?s=sign`. |
+
+Do not rename or move the `cir` folder: the printed sign points to it.
+
 ## How to see visitor numbers
 
 Visits are counted by GoatCounter, which uses no cookies and collects no personal information.
@@ -83,4 +95,5 @@ Visits are counted by GoatCounter, which uses no cookies and collects no persona
 - Events named `pdf-...` are **download button clicks** on the landing page.
 - The page named `/records/qr-sign` is **scans of the printed records request sign**. `/records/` is visits that came some other way, such as the home page.
 - Events named `records-email-opened` and `records-request-copied` are taps on the two buttons of the records request page.
+- The page named `/cir/qr-sign` is **scans of the printed CIR sign**. `/cir/` is visits that came some other way. Events named `cir-email-opened` and `cir-request-copied` are taps on its two buttons.
 - A weekly summary is emailed every Friday.
