@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for Your Repair Records | Deere Repair Settlement</title>
+<meta name="description" content="A ready-to-send email asking the Deere Settlement Administrator for the detailed repair records on file for you. Not legal advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://williecade11.github.io/deere-optout/records/">
+<meta property="og:title" content="Ask for Your Deere Repair Records">
+<meta property="og:description" content="A ready-to-send email to the Settlement Administrator. Takes about two minutes. Not legal advice.">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .steps { margin: 8px 0 0; padding-left: 22px; }
+  .steps li { margin: 4px 0; }
+  form.req { background: var(--tint); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  form.req label { display: block; font-weight: 700; margin: 12px 0 4px; }
+  form.req label:first-child { margin-top: 0; }
+  form.req .hint { display: block; font-weight: 400; font-size: 15px; color: var(--muted); }
+  form.req input[type=text], form.req input[type=email], form.req input[type=tel] {
+    width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--green50); border-radius: 8px; background: #fff;
+  }
+  form.req .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  form.req .check input { width: 22px; height: 22px; margin-top: 3px; flex: 0 0 auto; }
+  button.btn { display: block; width: 100%; min-height: 56px; padding: 14px 18px; border: 0; border-radius: 10px;
+    background: var(--green); color: #fff; font: inherit; font-size: 19px; font-weight: 700; text-align: left; cursor: pointer; }
+  button.btn span { display: block; font-size: 15px; font-weight: 400; color: #E4ECE3; margin-top: 2px; }
+  button.btn:hover, button.btn:focus { background: #14331E; }
+  button.btn.alt { background: #fff; color: var(--green); border: 2px solid var(--green); }
+  button.btn.alt span { color: var(--muted); }
+  .to { font-size: 20px; font-weight: 700; word-break: break-word; }
+  pre.preview { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: 16px; line-height: 1.45;
+    background: #fff; border: 1px solid var(--green50); border-radius: 10px; padding: 14px 16px; margin: 8px 0 0; }
+  .ok { color: var(--green); font-weight: 700; min-height: 1.5em; margin: 6px 0 0; }
+</style>
+<script>
+  // Count this visit. A printed QR code adds ?s=sign so scans are counted apart from other visits.
+  window.goatcounter = { no_onload: true };
+  var SRC = (new URLSearchParams(location.search).get("s") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 20);
+  function counted() {
+    try {
+      window.goatcounter.count({
+        path: SRC ? "/records/qr-" + SRC : "/records/",
+        title: SRC ? "QR scan: Records request (" + SRC + ")" : "Records request page"
+      });
+    } catch (e) {}
+  }
+  function countEvent(name, title) {
+    try { window.goatcounter.count({ path: name, title: title, event: true }); } catch (e) {}
+  }
+</script>
+<script data-goatcounter="https://deere-optout.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="counted()"></script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="titles">
+      <p class="kicker">Deere Repair Settlement</p>
+      <h1>Ask for Your Repair Records</h1>
+      <p class="sub">A ready-to-send email to the Settlement Administrator. It takes about two minutes.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="deadline">Claim deadline: December 31, 2026</p>
+
+  <h2>Why ask</h2>
+  <p>The Settlement Administrator holds far more detail about your repairs than your notice shows. When one grower asked, the Administrator sent back a spreadsheet listing every repair record on file for him: the machine, the dealer, the invoice number, the work order, and the labor hours. It also showed records filed under other names and addresses, and machines that were on no notice at all. With that detail you can check Deere's record against your own invoices.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Fill in the blanks below. Anything you skip stays in the email as a blank in square brackets for you to finish.</li>
+    <li>Tap <strong>Open in my email</strong>. Your own email app opens with the request written for you.</li>
+    <li>Send it, from the email address your notice came to if you can.</li>
+  </ol>
+
+  <form class="req" id="req" onsubmit="return false">
+    <label for="nid">Your Notice ID <span class="hint">On your postcard or email notice. It begins with DPF.</span></label>
+    <input type="text" id="nid" autocomplete="off" autocapitalize="characters" placeholder="DPF">
+    <label class="check"><input type="checkbox" id="nonotice"> <span>I never received a notice</span></label>
+
+    <label for="other">Other names your equipment may be under <span class="hint">A farm name, an LLC, or a family member. Separate with commas.</span></label>
+    <input type="text" id="other" autocomplete="off">
+
+    <label for="name">Your name</label>
+    <input type="text" id="name" autocomplete="name">
+
+    <label for="addr">Mailing address <span class="hint">As shown on your notice, or as your dealer has it.</span></label>
+    <input type="text" id="addr" autocomplete="street-address">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="email">
+
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" autocomplete="tel">
+  </form>
+
+  <div class="buttons">
+    <button class="btn" id="open" type="button">Open in my email<span>Opens your email app with the request ready to send</span></button>
+    <button class="btn alt" id="copy" type="button">Copy the request<span>If the button above does not open your email, copy and paste it yourself</span></button>
+  </div>
+  <p class="ok" id="ok" role="status" aria-live="polite"></p>
+
+  <h2>Send it to</h2>
+  <p class="to"><a id="tolink" href="mailto:info@deererepairsettlement.com">info@deererepairsettlement.com</a></p>
+
+  <h2>What your email will say</h2>
+  <pre class="preview" id="preview"></pre>
+
+  <h2>Good to know</h2>
+  <p>Asking for your records does not commit you to anything. What you do about the settlement is your decision.</p>
+  <p>Nothing you type here is saved or sent to this site. It goes only into your own email.</p>
+  <p>Remaining dates: December 4, 2026 to opt out or object. December 31, 2026 to file a claim. Fairness hearing January 19, 2027.</p>
+  <p>Would you like help reading what comes back? Forward the reply to <a href="mailto:willie@graceful.solutions">willie@graceful.solutions</a>.</p>
+
+  <h2>Official information</h2>
+  <p>Settlement website: <a href="https://www.deererepairsettlement.com">DeereRepairSettlement.com</a><br>Settlement Administrator: <a href="tel:18446444294">1-844-644-4294</a></p>
+  <p><a href="../">Opt-out information for farmers</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>This is not legal advice.</strong> General information only. For advice on your situation, talk with a lawyer you choose.</p>
+    <p><strong>Questions?</strong> Willie Cade, Graceful Solutions LLC<br><a href="mailto:willie@graceful.solutions">willie@graceful.solutions</a> | <a href="tel:17735623377">773-562-3377</a></p>
+    <p class="small">This site is not the official settlement website.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TO = "info@deererepairsettlement.com";
+  var $ = function (id) { return document.getElementById(id); };
+  function val(id, blank) { var v = $(id).value.trim(); return v || blank; }
+
+  function build() {
+    var none = $("nonotice").checked;
+    var nid = val("nid", "[your Notice ID]");
+    var subject = none ? "Records Review Request, no notice received" : "Records Review Request, Notice ID " + nid;
+    var who = none
+      ? "I have not received a notice. My dealer has my account under the name and address at the end of this email."
+      : "My Notice ID is " + nid + ".";
+    var other = val("other", "[other names your equipment may be under, such as a farm name, an LLC, or a family member]");
+    var body = [
+      "Dear Settlement Administrator,",
+      "I am a member of the Settlement Class in In re Deere & Company Repair Services Antitrust Litigation, MDL No. 3030, Case No. 3:22-cv-50188. " + who + " So that I can review my records and prepare my claim before the December 31, 2026 deadline, please send me the following.",
+      "First, an Excel file of every repair record you have located for me, one row for each record, showing Notice ID, PIN, product line, product family, model, first and last day owned, customer name and address, invoice date, dealer name and state, invoice number, work order number, labor hours, and status.",
+      "Second, every record located under any other name, address, or Notice ID that may belong to me or my operation, including these names: " + other + ".",
+      "Third, any machines and repairs located for me that were not on a notice, and a subtotal of machines and labor hours for each Notice ID.",
+      "Fourth, the bulk spreadsheet template and upload instructions for adding repairs that are missing from your records, and how supporting dealer invoices should be labeled and sent with it.",
+      "Fifth, a written explanation of how a flat labor charge entered in the Labor Cost field is converted into repair hours under the Plan of Allocation, including the hourly rate used and whether it varies by dealer, region, or year.",
+      "I would be grateful for a reply as soon as you are able.",
+      "Thank you,\n" + val("name", "[Your name]") + "\n" + val("addr", "[Mailing address as shown on your notice]") + "\n" + val("email", "[Email]") + "\n" + val("phone", "[Phone]")
+    ].join("\n\n");
+    return { subject: subject, body: body };
+  }
+
+  function refresh() {
+    var m = build();
+    $("nid").disabled = $("nonotice").checked;
+    $("preview").textContent = "To: " + TO + "\nSubject: " + m.subject + "\n\n" + m.body;
+    $("tolink").href = link(m);
+  }
+  function link(m) {
+    return "mailto:" + TO + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body.replace(/\n/g, "\r\n"));
+  }
+
+  $("req").addEventListener("input", refresh);
+  $("open").addEventListener("click", function () {
+    countEvent("records-email-opened", "Records request: Open in my email");
+    window.location.href = link(build());
+  });
+  $("copy").addEventListener("click", function () {
+    var m = build(), text = "Subject: " + m.subject + "\n\n" + m.body;
+    countEvent("records-request-copied", "Records request: Copy the request");
+    function done() { $("ok").textContent = "Copied. Paste it into a new email to " + TO + "."; }
+    function manual() { $("ok").textContent = "Press and hold the text below to copy it, then paste it into a new email to " + TO + "."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, manual); } else { manual(); }
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

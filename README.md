@@ -62,6 +62,18 @@ https://williecade11.github.io/deere-optout/survey/
 | `survey/survey-qr.png` | QR code that opens the survey. |
 | `survey/SETUP.md` | One-time setup steps. |
 
+## Records request page
+
+`records/` is a page that writes a grower's email to the Settlement Administrator (info@deererepairsettlement.com) asking for the detailed repair records on file for him:
+https://williecade11.github.io/deere-optout/records/
+
+| Path | What it is |
+|---|---|
+| `records/index.html` | The page. The grower fills in a few blanks and taps a button, and his own email app opens with the request written. Nothing he types is saved or sent to this site. |
+| `records/records-qr.png` | QR code printed on the convention sign. It opens `.../records/?s=sign`. |
+
+To change the wording of the request, edit the lines inside `var body = [` in `records/index.html`. Do not rename or move the `records` folder: the printed sign points to it.
+
 ## How to see visitor numbers
 
 Visits are counted by GoatCounter, which uses no cookies and collects no personal information.
@@ -69,4 +81,6 @@ Visits are counted by GoatCounter, which uses no cookies and collects no persona
 - Dashboard: https://deere-optout.goatcounter.com
 - Pages named `/afr/faq/`, `/afr/letter/`, `/afr/invoices/` are **QR scans**.
 - Events named `pdf-...` are **download button clicks** on the landing page.
+- The page named `/records/qr-sign` is **scans of the printed records request sign**. `/records/` is visits that came some other way, such as the home page.
+- Events named `records-email-opened` and `records-request-copied` are taps on the two buttons of the records request page.
 - A weekly summary is emailed every Friday.
